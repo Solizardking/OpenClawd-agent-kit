@@ -17,7 +17,7 @@ pub mod verify;
 
 pub use client::{SolanaClient, TokenAccount, TxStatus};
 pub use signer::{RemoteSigner, SignerContext, SolanaSigner, UnsignedSigner};
-pub use verify::{AccountProof, LightVerify, RpcStateProof, StateProof};
+pub use verify::{AccountProof, LeanClientResearchBackend, LightVerify, ResearchEvidenceKind, RpcStateProof, StateProof, LEAN_CLIENT_REVISION};
 
 #[cfg(feature = "local-signer")]
 pub use signer::LocalKeypairSigner;
