@@ -11,6 +11,7 @@ pub mod agent;
 pub mod constitution;
 pub mod gate;
 pub mod guardian;
+pub mod guardian_v1;
 pub mod jev;
 pub mod tool;
 
