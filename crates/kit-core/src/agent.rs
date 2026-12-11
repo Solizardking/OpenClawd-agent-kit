@@ -8,6 +8,8 @@
 //! - Consequential tools go through the [`JevGate`] first. `Proceed` runs
 //!   them (or simulates them in dry-run), `Deny` refuses them, and
 //!   `AskHuman` routes to the configured [`HumanApprover`].
+//! - LEAN Guardian denies all live consequential dispatch until a trusted
+//!   independent proof checker is implemented. Human approval cannot waive it.
 //! - **Dry-run is the default.** In dry-run a consequential tool that clears
 //!   the gate is *simulated*: the loop reports what would have run and feeds
 //!   a synthetic result back, but the tool's `call` is never invoked.
@@ -212,6 +214,14 @@ impl ReasoningLoop {
                 "arguments": intent.arguments,
             });
         }
+        if let Err(error) = crate::guardian::require_read_only(true) {
+            let reason = error.to_string();
+            events.push(LoopEvent::ToolDenied {
+                tool: intent.tool.clone(),
+                reason: reason.clone(),
+            });
+            return json!({"denied": true, "reason": reason});
+        }
         match self.tools.call(intent).await {
             Ok(v) => {
                 events.push(LoopEvent::ToolExecuted {
@@ -338,4 +348,33 @@ mod tests {
         let events = loopy.run("go").await.unwrap();
         assert!(events.iter().any(|e| matches!(e, LoopEvent::ToolExecuted { tool, .. } if tool == "peek")));
     }
+
+    #[tokio::test]
+    async fn human_approval_cannot_release_live_consequential_call() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let loopy = build_loop(
+            calls.clone(),
+            vec![ReasonerStep::CallTool(ToolCallIntent {
+                tool: "danger".into(), arguments: json!({}), rationale: "test".into(),
+            })],
+        ).await.with_approver(Arc::new(AllowApprover)).live();
+        let events = loopy.run("test").await.unwrap();
+        assert_eq!(calls.load(Ordering::SeqCst), 0);
+        assert!(events.iter().any(|e| matches!(e, LoopEvent::ToolDenied { .. })));
+    }
+
+    #[tokio::test]
+    async fn direct_registry_dispatch_cannot_skip_guardian() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let mut registry = ToolRegistry::new();
+        registry.register(Arc::new(CountingTool {
+            consequential: true, calls: calls.clone(),
+        }));
+        let intent = ToolCallIntent {
+            tool: "danger".into(), arguments: json!({}), rationale: "test".into(),
+        };
+        assert!(matches!(registry.call(&intent).await, Err(ToolError::Denied(_))));
+        assert_eq!(calls.load(Ordering::SeqCst), 0);
+    }
+
 }
