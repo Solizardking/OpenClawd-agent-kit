@@ -1,0 +1,11 @@
+# LEAN Guardian v1 — restricted execution profile
+
+The existing verified SkillPolicy.lean fixture is copied byte-for-byte from themusebook/skills revision 828fa43c5a48a3a88f7667222669b46f7a26a805, blob 2ebc76f278100b30c6beb7cd115874b5d3d160b7. Its SHA-256 is 75965e85c17cd14d00eced8521e78d9ca721b19bfdea23fcbda0a199eb39b35e.
+
+The new Rust entry point kit_core::guardian_v1::dispatch is closed and deterministic: four skill names and ten effect names, unknown input denied. Only four static inspection results and one paper-simulation marker are permitted. The simulation marker is not a pricing engine or an order execution. There is no arbitrary Tool callback, signer, network, filesystem, secret, or external state mutation in this dispatcher. The narrower profile intentionally denies localProof, sandboxEdit and unsignedCommitment until safe isolated implementations and correspondence evidence exist.
+
+Guardian.lean states eight candidate theorems: policy refinement, unknown skill/effect denial and five prohibited effect denials. The Lean-generated oracle covers 55 combinations including unknown classes; Rust tests compare actual dispatch with it. This is finite decision correspondence evidence, not a general Rust compiler proof, whole-agent proof, or OS sandbox guarantee.
+
+Run from the repository root: bash scripts/check-guardian-v1.sh. It must succeed under Lean 4.34.0 and the repository Rust toolchain. Independently replay the proofs and audit axioms before claiming a verified result. No tests have been executed by this change author.
+
+**Boundary:** this is a new library entry point, not integration into the existing generic registry, agent loop, CLI, HTTP or MCP routes. Those routes remain outside this scope; their existing lockdown is unchanged. A tool author's read-only claim is not proof of its behavior. Host code can bypass the new dispatcher unless callers are constrained to the closed profile. Future work must route certified calls solely through a dedicated process with isolated credentials and independently reviewed effects, then establish executable implementation correspondence. No trust promotion, signature, on-chain attestation or live action authorization.
