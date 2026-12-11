@@ -108,9 +108,88 @@ impl StateProof for RpcStateProof {
 impl LightVerify for RpcStateProof {
     async fn verify_account_state(
         &self,
-        _pubkey: &Pubkey,
+        pubkey: &Pubkey,
         expected: &AccountProof,
     ) -> Result<bool, SolanaError> {
+        if !matches_requested_account(pubkey, expected) {
+            return Ok(false);
+        }
         self.verify(expected).await
+    }
+}
+
+
+/// Pinned research source for the Lean client integration. This revision
+/// does not implement authenticated account inclusion or finalized roots.
+pub const LEAN_CLIENT_REVISION: &str = "dc82b60a710b526149e30c15700395b691126ae9";
+
+/// Evidence categories are intentionally distinct. None of the currently
+/// supported research receipts authorizes a consequential account-state action.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ResearchEvidenceKind {
+    RpcAccountDigest,
+    RpcProgramAttestation,
+    ShredLeaderSignature,
+    ReplayTranscriptComparison,
+}
+
+/// Selectable, fail-closed seam for the experimental client. Do not fall
+/// back to RPC when authenticated state verification was requested.
+#[derive(Debug, Default)]
+pub struct LeanClientResearchBackend;
+
+#[async_trait]
+impl LightVerify for LeanClientResearchBackend {
+    async fn verify_account_state(
+        &self,
+        pubkey: &Pubkey,
+        expected: &AccountProof,
+    ) -> Result<bool, SolanaError> {
+        if !matches_requested_account(pubkey, expected) {
+            return Ok(false);
+        }
+        Err(SolanaError::Rpc(
+            "Lean client authenticated account inclusion and finality are not implemented".into(),
+        ))
+    }
+}
+
+fn matches_requested_account(pubkey: &Pubkey, expected: &AccountProof) -> bool {
+    expected.pubkey == pubkey.to_string()
+}
+
+#[cfg(test)]
+mod evidence_tests {
+    use super::*;
+
+    fn fixture(key: &Pubkey) -> AccountProof {
+        AccountProof {
+            pubkey: key.to_string(),
+            slot: 1,
+            lamports: 0,
+            owner: Pubkey::default().to_string(),
+            executable: false,
+            data_hash: String::new(),
+        }
+    }
+
+    #[tokio::test]
+    async fn research_backend_never_accepts_account_state() {
+        let key = Pubkey::new_from_array([1; 32]);
+        let proof = fixture(&key);
+        let backend = LeanClientResearchBackend;
+        assert!(backend.verify_account_state(&key, &proof).await.is_err());
+    }
+
+    #[tokio::test]
+    async fn requested_account_must_match_evidence() {
+        let key = Pubkey::new_from_array([1; 32]);
+        let other = Pubkey::new_from_array([2; 32]);
+        let proof = fixture(&other);
+        assert!(!matches_requested_account(&key, &proof));
+        assert!(matches_requested_account(&other, &proof));
+        assert!(!LeanClientResearchBackend
+            .verify_account_state(&key, &proof).await.unwrap());
     }
 }
