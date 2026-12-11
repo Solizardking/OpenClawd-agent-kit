@@ -26,13 +26,15 @@ and the which-tool-for-which-job table.
 - **`OpenClawdKit/Invariants.lean`** states:
   - `SpendState.spend_monotone` — spend never decreases *(proved)*
   - `SpendState.cap_respected` — spend never exceeds the cap *(proved)*
-  - `GateLog.no_execution_without_judgment` — an executed call was
-    necessarily judged `proceed` first *(stated; proof is target #1)*
+  - `GateLog.no_execution_without_judgment` — an executed call in a valid modeled transition trace was
+    necessarily judged `proceed` first *(candidate proof; kernel check pending)*
   - `SignerPolicy.empty_permits_nothing` — an empty allowlist permits
-    nothing *(stated)*
+    nothing *(candidate proof; kernel check pending)*
 
-The two `sorry`s are deliberate and visible. Nothing in the package
-should be cited as formally verified until they are discharged.
+The candidate proofs remove the two explicit placeholders from Invariants.lean.
+A previous gate statement over arbitrary lists was false without a valid-trace
+premise. The revised model adds that premise. No formal verification claim is
+made until an independent Lean kernel check and assumption audit succeed.
 
 ## The Rust side
 
@@ -44,9 +46,9 @@ side on purpose, so a statement and its test are greppable as a pair.
 
 ## The path: Rust → Lean specs → Lean client
 
-1. **Today:** invariants are Rust models + tests; Lean statements exist
-   for the same properties, two of them proved.
-2. **Next:** discharge the gate and signer-policy proofs; restate the
+1. **Today:** invariants are Rust models + tests; Lean candidate proofs exist
+   for the standalone models, with kernel checking pending.
+2. **Next:** independently check the candidate proofs, prove refinement to the actual runtime (including human-approved calls), and restate the
    models over solanalib's runtime types (`Solanalib.Runtime`) instead
    of the kit's standalone `Nat` models, so the invariants talk about
    real Solana accounts and transactions.
