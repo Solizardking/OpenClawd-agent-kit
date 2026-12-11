@@ -49,8 +49,9 @@ pub trait Tool: Send + Sync {
 
     /// True when executing this tool changes external state in a way that is
     /// hard to reverse (funds, signatures, trades, sends, deletes, payments).
+    /// Defaults to true: tool authors must explicitly opt into read-only.
     fn consequential(&self) -> bool {
-        false
+        true
     }
 
     async fn call(&self, arguments: Value) -> Result<Value, ToolError>;
@@ -98,6 +99,7 @@ impl ToolRegistry {
         let tool = self
             .get(&intent.tool)
             .ok_or_else(|| ToolError::Unknown(intent.tool.clone()))?;
+        crate::guardian::require_read_only(tool.consequential())?;
         tool.call(intent.arguments.clone()).await
     }
 }
