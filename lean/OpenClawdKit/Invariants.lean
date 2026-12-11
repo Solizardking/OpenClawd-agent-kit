@@ -5,11 +5,8 @@
   `crates/kit-lean/src/invariants.rs` (same names, same transition rules),
   and each theorem is the property the Rust property tests exercise.
 
-  STATUS: scaffold. The `SpendState` theorems are proved below (they are
-  small arithmetic facts). The `GateLog` and `SignerPolicy` statements are
-  stated with `sorry` placeholders — they are the next proof targets, and
-  the `sorry`s are deliberate and visible: nothing in this file should be
-  cited as "formally verified" until they are discharged.
+  STATUS: candidate proofs for the standalone model; independent Lean kernel
+  checking and runtime refinement are required before claiming verification.
 
   When these models grow toward real Solana state, they will be restated
   over solanalib's runtime model (`Solanalib.Runtime`) — that is the path
@@ -83,18 +80,24 @@ inductive GateStep : CallState → CallState → Prop where
   | refuse : GateStep .proposed .refused
   | refuseAfter (d : Decision) : GateStep (.judged d) .refused
 
-/-- **The gate invariant (statement).** If a call reached `executed`,
-    then at some point it was in state `judged .proceed` — execution
-    without a prior proceed judgment is impossible.
+/-- A valid trace, stored newest-first, consists only of allowed transitions. -/
+inductive GateTrace : List CallState → CallState → Prop where
+  | start : GateTrace [.proposed] .proposed
+  | step {trace : List CallState} {src dst : CallState} :
+      GateTrace trace src → GateStep src dst → GateTrace (dst :: trace) dst
 
-    Proof target #1: induction over the reflexive-transitive closure of
-    `GateStep`. Scaffolded with `sorry` for now. -/
-theorem GateLog.no_execution_without_judgment :
-    ∀ (trace : List CallState),
-      trace.head? = some .proposed →
-      trace.getLast? = some .executed →
-      (.judged .proceed) ∈ trace := by
-  sorry
+theorem GateTrace.current_mem {trace : List CallState} {current : CallState}
+    (h : GateTrace trace current) : current ∈ trace := by
+  cases h <;> simp
+
+/-- Execution in a valid transition trace implies a prior proceed judgment.
+    Arbitrary lists of states do not establish reachability. -/
+theorem GateLog.no_execution_without_judgment {trace : List CallState}
+    (h : GateTrace trace .executed) : (.judged .proceed) ∈ trace := by
+  cases h with
+  | step prior transition =>
+    cases transition
+    exact List.mem_cons_of_mem _ (GateTrace.current_mem prior)
 
 /-! ## Signer policy (mirrors Rust `SignerPolicy`) -/
 
@@ -108,11 +111,11 @@ structure SignerPolicy where
 def SignerPolicy.permits (p : SignerPolicy) (program : String) (lamports : Nat) : Bool :=
   lamports ≤ p.maxLamportsPerTx && p.allowedPrograms.contains program
 
-/-- **Fail-closed (statement).** A policy with an empty allowlist permits
+/-- **Fail-closed.** A policy with an empty allowlist permits
     no program at any amount. -/
 theorem SignerPolicy.empty_permits_nothing (maxLamports : Nat)
     (program : String) (lamports : Nat) :
     (SignerPolicy.mk [] maxLamports).permits program lamports = false := by
-  sorry
+  simp [SignerPolicy.permits]
 
 end OpenClawdKit
