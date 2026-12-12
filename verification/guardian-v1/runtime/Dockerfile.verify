@@ -1,0 +1,18 @@
+FROM rust:1.93.1-slim-bookworm
+SHELL ["/bin/bash","-o","pipefail","-c"]
+ENV DEBIAN_FRONTEND=noninteractive ELAN_HOME=/opt/elan PATH=/opt/elan/bin:$PATH
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl zstd xz-utils python3 && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh && sh /tmp/elan-init.sh -y --default-toolchain none && rm /tmp/elan-init.sh && elan toolchain install leanprover/lean4:v4.34.0
+WORKDIR /work
+COPY verification/guardian-v1/SkillPolicy.lean verification/guardian-v1/Guardian.lean /work/model/
+COPY crates/kit-core/src/guardian_v1.rs crates/kit-core/src/guardian_v1.rs
+COPY verification/guardian-v1/runtime/main.rs verification/guardian-v1/runtime/main.rs
+COPY verification/guardian-v1/runtime/verify-process.py verify-process.py
+RUN rustc --edition=2024 --test verification/guardian-v1/runtime/main.rs -o /tmp/test && /tmp/test
+RUN rustc --edition=2024 -C opt-level=2 verification/guardian-v1/runtime/main.rs -o /tmp/guardian
+RUN cd model && ELAN_TOOLCHAIN=leanprover/lean4:v4.34.0 lean -DwarningAsError=true -o SkillPolicy.olean SkillPolicy.lean && ELAN_TOOLCHAIN=leanprover/lean4:v4.34.0 LEAN_PATH=/work/model lean -DwarningAsError=true --run Guardian.lean > /tmp/oracle.csv
+RUN python3 verify-process.py
+RUN mkdir /report && printf '%s\n' '{"ok":true,"scope":"restricted-process-finite-correspondence","authorizesExecution":false}' > /report/health
+USER 10001
+EXPOSE 8080
+CMD ["python3","-m","http.server","8080","--bind","0.0.0.0","--directory","/report"]
