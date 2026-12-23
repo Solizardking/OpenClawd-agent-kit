@@ -1,0 +1,5 @@
+// Synthetic fee arithmetic only. No prices, orders, wallets or transactions.
+fn fee_floor(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 10000);
+    (amount / 10000) * bps + ((amount % 10000) * bps) / 10000
+}

@@ -1,0 +1,1291 @@
+{
+  "scope": "synthetic expected values, not executed",
+  "integerEncoding": "decimal strings for values beyond JS safe integer range",
+  "cases": [
+    {
+      "value": 0,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 1,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 2,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 3,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 4,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 5,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 6,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 7,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 8,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 9,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 10,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 11,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 12,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 13,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 14,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 15,
+      "ceiling": 0,
+      "expected": 0
+    },
+    {
+      "value": 0,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 2,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 3,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 4,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 5,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 6,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 7,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 8,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 9,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 10,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 11,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 12,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 13,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 14,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 15,
+      "ceiling": 1,
+      "expected": 1
+    },
+    {
+      "value": 0,
+      "ceiling": 2,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 3,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 4,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 5,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 6,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 7,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 8,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 9,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 10,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 11,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 12,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 13,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 14,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 15,
+      "ceiling": 2,
+      "expected": 2
+    },
+    {
+      "value": 0,
+      "ceiling": 3,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 3,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 4,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 5,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 6,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 7,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 8,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 9,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 10,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 11,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 12,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 13,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 14,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 15,
+      "ceiling": 3,
+      "expected": 3
+    },
+    {
+      "value": 0,
+      "ceiling": 4,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 4,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 4,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 5,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 6,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 7,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 8,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 9,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 10,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 11,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 12,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 13,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 14,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 15,
+      "ceiling": 4,
+      "expected": 4
+    },
+    {
+      "value": 0,
+      "ceiling": 5,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 5,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 5,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 5,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 6,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 7,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 8,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 9,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 10,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 11,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 12,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 13,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 14,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 15,
+      "ceiling": 5,
+      "expected": 5
+    },
+    {
+      "value": 0,
+      "ceiling": 6,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 6,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 6,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 6,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 6,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 7,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 8,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 9,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 10,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 11,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 12,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 13,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 14,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 15,
+      "ceiling": 6,
+      "expected": 6
+    },
+    {
+      "value": 0,
+      "ceiling": 7,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 7,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 7,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 7,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 7,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 7,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 8,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 9,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 10,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 11,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 12,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 13,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 14,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 15,
+      "ceiling": 7,
+      "expected": 7
+    },
+    {
+      "value": 0,
+      "ceiling": 8,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 8,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 8,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 8,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 8,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 8,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 8,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 9,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 10,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 11,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 12,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 13,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 14,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 15,
+      "ceiling": 8,
+      "expected": 8
+    },
+    {
+      "value": 0,
+      "ceiling": 9,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 9,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 9,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 9,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 9,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 9,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 9,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 9,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 9,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 10,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 11,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 12,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 13,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 14,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 15,
+      "ceiling": 9,
+      "expected": 9
+    },
+    {
+      "value": 0,
+      "ceiling": 10,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 10,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 10,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 10,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 10,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 10,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 10,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 10,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 10,
+      "expected": 9
+    },
+    {
+      "value": 9,
+      "ceiling": 10,
+      "expected": 10
+    },
+    {
+      "value": 10,
+      "ceiling": 10,
+      "expected": 10
+    },
+    {
+      "value": 11,
+      "ceiling": 10,
+      "expected": 10
+    },
+    {
+      "value": 12,
+      "ceiling": 10,
+      "expected": 10
+    },
+    {
+      "value": 13,
+      "ceiling": 10,
+      "expected": 10
+    },
+    {
+      "value": 14,
+      "ceiling": 10,
+      "expected": 10
+    },
+    {
+      "value": 15,
+      "ceiling": 10,
+      "expected": 10
+    },
+    {
+      "value": 0,
+      "ceiling": 11,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 11,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 11,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 11,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 11,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 11,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 11,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 11,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 11,
+      "expected": 9
+    },
+    {
+      "value": 9,
+      "ceiling": 11,
+      "expected": 10
+    },
+    {
+      "value": 10,
+      "ceiling": 11,
+      "expected": 11
+    },
+    {
+      "value": 11,
+      "ceiling": 11,
+      "expected": 11
+    },
+    {
+      "value": 12,
+      "ceiling": 11,
+      "expected": 11
+    },
+    {
+      "value": 13,
+      "ceiling": 11,
+      "expected": 11
+    },
+    {
+      "value": 14,
+      "ceiling": 11,
+      "expected": 11
+    },
+    {
+      "value": 15,
+      "ceiling": 11,
+      "expected": 11
+    },
+    {
+      "value": 0,
+      "ceiling": 12,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 12,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 12,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 12,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 12,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 12,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 12,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 12,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 12,
+      "expected": 9
+    },
+    {
+      "value": 9,
+      "ceiling": 12,
+      "expected": 10
+    },
+    {
+      "value": 10,
+      "ceiling": 12,
+      "expected": 11
+    },
+    {
+      "value": 11,
+      "ceiling": 12,
+      "expected": 12
+    },
+    {
+      "value": 12,
+      "ceiling": 12,
+      "expected": 12
+    },
+    {
+      "value": 13,
+      "ceiling": 12,
+      "expected": 12
+    },
+    {
+      "value": 14,
+      "ceiling": 12,
+      "expected": 12
+    },
+    {
+      "value": 15,
+      "ceiling": 12,
+      "expected": 12
+    },
+    {
+      "value": 0,
+      "ceiling": 13,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 13,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 13,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 13,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 13,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 13,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 13,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 13,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 13,
+      "expected": 9
+    },
+    {
+      "value": 9,
+      "ceiling": 13,
+      "expected": 10
+    },
+    {
+      "value": 10,
+      "ceiling": 13,
+      "expected": 11
+    },
+    {
+      "value": 11,
+      "ceiling": 13,
+      "expected": 12
+    },
+    {
+      "value": 12,
+      "ceiling": 13,
+      "expected": 13
+    },
+    {
+      "value": 13,
+      "ceiling": 13,
+      "expected": 13
+    },
+    {
+      "value": 14,
+      "ceiling": 13,
+      "expected": 13
+    },
+    {
+      "value": 15,
+      "ceiling": 13,
+      "expected": 13
+    },
+    {
+      "value": 0,
+      "ceiling": 14,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 14,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 14,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 14,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 14,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 14,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 14,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 14,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 14,
+      "expected": 9
+    },
+    {
+      "value": 9,
+      "ceiling": 14,
+      "expected": 10
+    },
+    {
+      "value": 10,
+      "ceiling": 14,
+      "expected": 11
+    },
+    {
+      "value": 11,
+      "ceiling": 14,
+      "expected": 12
+    },
+    {
+      "value": 12,
+      "ceiling": 14,
+      "expected": 13
+    },
+    {
+      "value": 13,
+      "ceiling": 14,
+      "expected": 14
+    },
+    {
+      "value": 14,
+      "ceiling": 14,
+      "expected": 14
+    },
+    {
+      "value": 15,
+      "ceiling": 14,
+      "expected": 14
+    },
+    {
+      "value": 0,
+      "ceiling": 15,
+      "expected": 1
+    },
+    {
+      "value": 1,
+      "ceiling": 15,
+      "expected": 2
+    },
+    {
+      "value": 2,
+      "ceiling": 15,
+      "expected": 3
+    },
+    {
+      "value": 3,
+      "ceiling": 15,
+      "expected": 4
+    },
+    {
+      "value": 4,
+      "ceiling": 15,
+      "expected": 5
+    },
+    {
+      "value": 5,
+      "ceiling": 15,
+      "expected": 6
+    },
+    {
+      "value": 6,
+      "ceiling": 15,
+      "expected": 7
+    },
+    {
+      "value": 7,
+      "ceiling": 15,
+      "expected": 8
+    },
+    {
+      "value": 8,
+      "ceiling": 15,
+      "expected": 9
+    },
+    {
+      "value": 9,
+      "ceiling": 15,
+      "expected": 10
+    },
+    {
+      "value": 10,
+      "ceiling": 15,
+      "expected": 11
+    },
+    {
+      "value": 11,
+      "ceiling": 15,
+      "expected": 12
+    },
+    {
+      "value": 12,
+      "ceiling": 15,
+      "expected": 13
+    },
+    {
+      "value": 13,
+      "ceiling": 15,
+      "expected": 14
+    },
+    {
+      "value": 14,
+      "ceiling": 15,
+      "expected": 15
+    },
+    {
+      "value": 15,
+      "ceiling": 15,
+      "expected": 15
+    },
+    {
+      "value": "18446744073709551615",
+      "ceiling": "18446744073709551615",
+      "expected": "18446744073709551615"
+    }
+  ]
+}
