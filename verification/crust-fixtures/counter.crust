@@ -1,0 +1,4 @@
+// Offline mathematical fixture. No agent, network, wallet, or runtime actions.
+fn bounded_increment(value: u64, ceiling: u64) -> u64 {
+    if value < ceiling { value + 1 } else { ceiling }
+}

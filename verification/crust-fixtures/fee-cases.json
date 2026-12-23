@@ -1,0 +1,249 @@
+{
+  "scope": "host arithmetic reference comparison; no Crust compiler execution",
+  "cases": [
+    {
+      "amount": "0",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "0",
+      "bps": "1",
+      "expected": "0"
+    },
+    {
+      "amount": "0",
+      "bps": "25",
+      "expected": "0"
+    },
+    {
+      "amount": "0",
+      "bps": "100",
+      "expected": "0"
+    },
+    {
+      "amount": "0",
+      "bps": "9999",
+      "expected": "0"
+    },
+    {
+      "amount": "0",
+      "bps": "10000",
+      "expected": "0"
+    },
+    {
+      "amount": "1",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "1",
+      "bps": "1",
+      "expected": "0"
+    },
+    {
+      "amount": "1",
+      "bps": "25",
+      "expected": "0"
+    },
+    {
+      "amount": "1",
+      "bps": "100",
+      "expected": "0"
+    },
+    {
+      "amount": "1",
+      "bps": "9999",
+      "expected": "0"
+    },
+    {
+      "amount": "1",
+      "bps": "10000",
+      "expected": "1"
+    },
+    {
+      "amount": "9999",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "9999",
+      "bps": "1",
+      "expected": "0"
+    },
+    {
+      "amount": "9999",
+      "bps": "25",
+      "expected": "24"
+    },
+    {
+      "amount": "9999",
+      "bps": "100",
+      "expected": "99"
+    },
+    {
+      "amount": "9999",
+      "bps": "9999",
+      "expected": "9998"
+    },
+    {
+      "amount": "9999",
+      "bps": "10000",
+      "expected": "9999"
+    },
+    {
+      "amount": "10000",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "10000",
+      "bps": "1",
+      "expected": "1"
+    },
+    {
+      "amount": "10000",
+      "bps": "25",
+      "expected": "25"
+    },
+    {
+      "amount": "10000",
+      "bps": "100",
+      "expected": "100"
+    },
+    {
+      "amount": "10000",
+      "bps": "9999",
+      "expected": "9999"
+    },
+    {
+      "amount": "10000",
+      "bps": "10000",
+      "expected": "10000"
+    },
+    {
+      "amount": "10001",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "10001",
+      "bps": "1",
+      "expected": "1"
+    },
+    {
+      "amount": "10001",
+      "bps": "25",
+      "expected": "25"
+    },
+    {
+      "amount": "10001",
+      "bps": "100",
+      "expected": "100"
+    },
+    {
+      "amount": "10001",
+      "bps": "9999",
+      "expected": "9999"
+    },
+    {
+      "amount": "10001",
+      "bps": "10000",
+      "expected": "10001"
+    },
+    {
+      "amount": "123456789",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "123456789",
+      "bps": "1",
+      "expected": "12345"
+    },
+    {
+      "amount": "123456789",
+      "bps": "25",
+      "expected": "308641"
+    },
+    {
+      "amount": "123456789",
+      "bps": "100",
+      "expected": "1234567"
+    },
+    {
+      "amount": "123456789",
+      "bps": "9999",
+      "expected": "123444443"
+    },
+    {
+      "amount": "123456789",
+      "bps": "10000",
+      "expected": "123456789"
+    },
+    {
+      "amount": "18446744073709551614",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "18446744073709551614",
+      "bps": "1",
+      "expected": "1844674407370955"
+    },
+    {
+      "amount": "18446744073709551614",
+      "bps": "25",
+      "expected": "46116860184273879"
+    },
+    {
+      "amount": "18446744073709551614",
+      "bps": "100",
+      "expected": "184467440737095516"
+    },
+    {
+      "amount": "18446744073709551614",
+      "bps": "9999",
+      "expected": "18444899399302180658"
+    },
+    {
+      "amount": "18446744073709551614",
+      "bps": "10000",
+      "expected": "18446744073709551614"
+    },
+    {
+      "amount": "18446744073709551615",
+      "bps": "0",
+      "expected": "0"
+    },
+    {
+      "amount": "18446744073709551615",
+      "bps": "1",
+      "expected": "1844674407370955"
+    },
+    {
+      "amount": "18446744073709551615",
+      "bps": "25",
+      "expected": "46116860184273879"
+    },
+    {
+      "amount": "18446744073709551615",
+      "bps": "100",
+      "expected": "184467440737095516"
+    },
+    {
+      "amount": "18446744073709551615",
+      "bps": "9999",
+      "expected": "18444899399302180659"
+    },
+    {
+      "amount": "18446744073709551615",
+      "bps": "10000",
+      "expected": "18446744073709551615"
+    }
+  ],
+  "invalidBps": [
+    "10001",
+    "18446744073709551615"
+  ]
+}

@@ -60,6 +60,10 @@ error — there is no wallet, signer, or payment code path in the client.
 State-changing calls require an explicit operator opt-in, and even then
 they pass the Jev gate first. See [`docs/mcp.md`](docs/mcp.md).
 
+## Crust research examples
+
+[Crust arithmetic fixtures](verification/crust-fixtures/README.md) provide a standalone offline starting point for comparing deterministic functions across the ecosystems. They do not change the runtime or claim compiled-code verification.
+
 ## Lean readiness
 
 `lean/` is a Lake package (Lean `v4.34.0`) that pins solanalib at a fixed
