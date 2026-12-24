@@ -1,0 +1,114 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "jev_gate",
+  "network": "both",
+  "source_sha256": "8f8684d292566c825c3229614c4062ef814d3be0cd45f3b6198e3de090e1a37b",
+  "elf_sha256": "cf4df7ea97daf0030f3f1b13c6f1daab1b91a0918dbed897d209cbf4f70cabac",
+  "elf_bytes": 1768,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "56b8c0e5f39e950447c13d8be92d30c2397777c7042e54f423ed99f17c4b19b3",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 92,
+    "queries": 1069
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure gate.evaluations == 0",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure gate.decision == 0",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always decision <= 3 (gate: Gate)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always rule <= 9 (gate: Gate)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "ensure gate.evaluations == old(gate.evaluations) + 1",
+      "line": 105,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "ensure configured == 1 || gate.decision == 3",
+      "line": 108,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "ensure configured == 0 || answered == 1 || gate.decision == 3",
+      "line": 109,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "ensure configured == 0 || answered == 0 || has_consequential == 0 || consequential_bp >= 5000 || gate.decision == 1",
+      "line": 112,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "ensure gate.decision != 1 || configured == 0 || answered == 0 || (has_consequential == 1 && consequential_bp < 5000) || (has_verdict == 1 && verdict == 1 && verdict_p_bp >= 6000 && verdict_c_bp >= 6000)",
+      "line": 116,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "ensure gate.decision != 2 || (configured == 1 && answered == 1 && has_verdict == 1 && verdict == 2 && verdict_c_bp >= 5000 && (has_consequential == 0 || consequential_bp >= 5000))",
+      "line": 120,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "always decision <= 3 (gate: Gate)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "always rule <= 9 (gate: Gate)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "always evaluations >= old(evaluations) (gate: Gate)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "evaluate",
+      "rule": "always owner == old(owner) (gate: Gate)",
+      "line": 42,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 3.6
+}

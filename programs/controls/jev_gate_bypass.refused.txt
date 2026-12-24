@@ -1,0 +1,21 @@
+proved      the compiled bytes do what the source says
+proved      open: ensure gate.evaluations == 0
+proved      open: ensure gate.decision == 0
+proved      open: always decision <= 3 (gate: Gate)
+proved      open: always rule <= 9 (gate: Gate)
+proved      evaluate: ensure gate.evaluations == old(gate.evaluations) + 1
+proved      evaluate: ensure configured == 1 || gate.decision == 3
+proved      evaluate: ensure configured == 0 || answered == 1 || gate.decision == 3
+proved      evaluate: ensure configured == 0 || answered == 0 || has_consequential == 0 || consequential_bp >= 5000 || gate.decision == 1
+BROKEN      evaluate: ensure gate.decision != 1 || configured == 0 || answered == 0 || (has_consequential == 1 && consequential_bp < 5000) || (has_verdict == 1 && verdict == 1 && verdict_p_bp >= 6000 && verdict_c_bp >= 6000)
+            /home/hatch/workspace/agent-kit-crust/programs/controls/jev_gate_bypass.crust:124: there is an input that breaks it
+            values: configured = 1, answered = 1, has_consequential = 1, consequential_bp = 5000, has_verdict = 1, verdict = 1, verdict_p_bp = 6000, verdict_c_bp = 4000
+            before: gate.owner = 0x00000000…, gate.evaluations = 0, gate.decision = 0, gate.rule = 0
+            after: gate.owner = 0x00000000…, gate.evaluations = 1, gate.decision = 1, gate.rule = 4
+proved      evaluate: ensure gate.decision != 2 || (configured == 1 && answered == 1 && has_verdict == 1 && verdict == 2 && verdict_c_bp >= 5000 && (has_consequential == 0 || consequential_bp >= 5000))
+proved      evaluate: always decision <= 3 (gate: Gate)
+proved      evaluate: always rule <= 9 (gate: Gate)
+proved      evaluate: always evaluations >= old(evaluations) (gate: Gate)
+proved      evaluate: always owner == old(owner) (gate: Gate)
+jev_gate_bypass: NOT PROVED. 13 of 14 rules, 1768 bytes, 3.6 s
+Wrote jev_gate_bypass.proof.json to /home/hatch/workspace/agent-kit-crust/programs/controls/.out-jev_gate_bypass

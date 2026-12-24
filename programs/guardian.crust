@@ -1,0 +1,108 @@
+// The guardian skill policy, as a Crust program.
+//
+// Ported from the guardian v1 policy model (formerly the
+// guardian v1 skill-policy and dispatch models). Four
+// skills, ten effects, one fail-closed dispatch:
+//
+//   Skills:  0 = proofVerification, 1 = sandboxCoding,
+//            2 = paperTrading, 3 = onchainAttestation
+//   Effects: 0 = inspect, 1 = localProof, 2 = sandboxEdit,
+//            3 = simulate, 4 = unsignedCommitment, 5 = sign,
+//            6 = submit, 7 = pay, 8 = deploy, 9 = disclose
+//
+// The permission matrix: every skill may inspect; proofVerification and
+// sandboxCoding may run local proofs; sandboxCoding may edit its
+// sandbox; paperTrading may simulate; onchainAttestation may produce
+// unsigned commitments. Sign, submit, pay, deploy and disclose are
+// denied for every skill, with no exceptions.
+//
+// Dispatch refines the matrix and is the only way an effect happens:
+// inspect (for a known skill) runs as an inspection, paperTrading +
+// simulate runs as a paper simulation, and everything else — including
+// an unknown skill or an unknown effect — is denied.
+//
+// Outcomes: 0 = inspection, 1 = paper simulation, 2 = denied.
+program guardian;
+
+account Guardian {
+    owner: key,
+    dispatches: u64,
+    last_outcome: u64,
+    last_permitted: u64,
+
+    always last_outcome <= 2;
+    always last_permitted <= 1;
+    always dispatches >= old(dispatches);
+    always owner == old(owner);
+}
+
+instruction open(guardian: new Guardian, owner: signer) {
+    guardian.owner = owner;
+    ensure guardian.dispatches == 0;
+}
+
+instruction dispatch(guardian: mut Guardian, skill_known: u64, skill: u64,
+                     effect_known: u64, effect: u64) {
+    require skill_known <= 1;
+    require effect_known <= 1;
+    require skill <= 3;
+    require effect <= 9;
+
+    // The permission matrix.
+    guardian.last_permitted = 0;
+    if skill_known == 1 && effect_known == 1 {
+        if effect == 0 {
+            guardian.last_permitted = 1;
+        }
+        if effect == 1 && (skill == 0 || skill == 1) {
+            guardian.last_permitted = 1;
+        }
+        if effect == 2 && skill == 1 {
+            guardian.last_permitted = 1;
+        }
+        if effect == 3 && skill == 2 {
+            guardian.last_permitted = 1;
+        }
+        if effect == 4 && skill == 3 {
+            guardian.last_permitted = 1;
+        }
+    }
+
+    // Fail-closed dispatch: two named routes, everything else denied.
+    guardian.last_outcome = 2;
+    if skill_known == 1 && effect_known == 1 && effect == 0 {
+        guardian.last_outcome = 0;
+    }
+    if skill_known == 1 && effect_known == 1 && skill == 2 && effect == 3 {
+        guardian.last_outcome = 1;
+    }
+
+    guardian.dispatches = guardian.dispatches + 1;
+
+    ensure guardian.dispatches == old(guardian.dispatches) + 1;
+
+    // The five hard denials: sign, submit, pay, deploy, disclose are
+    // denied for every skill, known or unknown.
+    ensure effect <= 4 || guardian.last_outcome == 2;
+    ensure effect <= 4 || guardian.last_permitted == 0;
+
+    // Unknown skill or unknown effect: denied. Fail closed.
+    ensure skill_known == 1 || guardian.last_outcome == 2;
+    ensure effect_known == 1 || guardian.last_outcome == 2;
+
+    // Dispatch refines policy: a non-denied outcome is always permitted.
+    ensure guardian.last_outcome == 2 || guardian.last_permitted == 1;
+
+    // The two routes are exactly what their names say.
+    ensure guardian.last_outcome != 0 || (skill_known == 1 && effect_known == 1 && effect == 0);
+    ensure guardian.last_outcome != 1 || (skill_known == 1 && effect_known == 1 && skill == 2 && effect == 3);
+
+    // Each skill's permissions are exactly its own list, no wider:
+    // proofVerification proves locally, sandboxCoding proves and edits,
+    // paperTrading only simulates, onchainAttestation only commits
+    // unsigned. (Inspect is on every list.)
+    ensure skill != 0 || guardian.last_permitted == 0 || effect == 0 || effect == 1;
+    ensure skill != 1 || guardian.last_permitted == 0 || effect == 0 || effect == 1 || effect == 2;
+    ensure skill != 2 || guardian.last_permitted == 0 || effect == 0 || effect == 3;
+    ensure skill != 3 || guardian.last_permitted == 0 || effect == 0 || effect == 4;
+}

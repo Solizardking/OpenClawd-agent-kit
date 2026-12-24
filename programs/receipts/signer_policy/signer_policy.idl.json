@@ -1,0 +1,191 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "signer_policy",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "open_unsigned",
+      "discriminator": [
+        178,
+        31,
+        209,
+        148,
+        85,
+        165,
+        9,
+        90
+      ],
+      "accounts": [
+        {
+          "name": "seat",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_remote",
+      "discriminator": [
+        15,
+        88,
+        175,
+        169,
+        11,
+        103,
+        35,
+        79
+      ],
+      "accounts": [
+        {
+          "name": "seat",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_local",
+      "discriminator": [
+        250,
+        30,
+        191,
+        124,
+        38,
+        9,
+        23,
+        143
+      ],
+      "accounts": [
+        {
+          "name": "seat",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "explicit",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "sign_message",
+      "discriminator": [
+        186,
+        152,
+        52,
+        68,
+        241,
+        170,
+        59,
+        135
+      ],
+      "accounts": [
+        {
+          "name": "seat",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "sign_transaction",
+      "discriminator": [
+        192,
+        35,
+        247,
+        2,
+        152,
+        115,
+        196,
+        110
+      ],
+      "accounts": [
+        {
+          "name": "seat",
+          "writable": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Seat",
+      "discriminator": [
+        90,
+        228,
+        22,
+        90,
+        162,
+        86,
+        173,
+        26
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Seat",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": "u64"
+          },
+          {
+            "name": "constructed_explicitly",
+            "type": "u64"
+          },
+          {
+            "name": "messages_signed",
+            "type": "u64"
+          },
+          {
+            "name": "txs_signed",
+            "type": "u64"
+          },
+          {
+            "name": "txs_passed_unsigned",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: explicit == 1"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: seat.kind != 0"
+    }
+  ]
+}

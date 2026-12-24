@@ -1,0 +1,144 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "guardian",
+  "network": "both",
+  "source_sha256": "6ae61b7ef3aba50df3a7404a600aa3f489f01e47722e3daef0817c69d6a61e44",
+  "elf_sha256": "8b4b90429877c2a4efd19f01b5424f92dc0849fd3d70420d41b4465decfc24b7",
+  "elf_bytes": 1488,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "56b8c0e5f39e950447c13d8be92d30c2397777c7042e54f423ed99f17c4b19b3",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 94,
+    "queries": 1109
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure guardian.dispatches == 0",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always last_outcome <= 2 (guardian: Guardian)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always last_permitted <= 1 (guardian: Guardian)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure guardian.dispatches == old(guardian.dispatches) + 1",
+      "line": 82,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure effect <= 4 || guardian.last_outcome == 2",
+      "line": 86,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure effect <= 4 || guardian.last_permitted == 0",
+      "line": 87,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure skill_known == 1 || guardian.last_outcome == 2",
+      "line": 90,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure effect_known == 1 || guardian.last_outcome == 2",
+      "line": 91,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure guardian.last_outcome == 2 || guardian.last_permitted == 1",
+      "line": 94,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure guardian.last_outcome != 0 || (skill_known == 1 && effect_known == 1 && effect == 0)",
+      "line": 97,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure guardian.last_outcome != 1 || (skill_known == 1 && effect_known == 1 && skill == 2 && effect == 3)",
+      "line": 98,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure skill != 0 || guardian.last_permitted == 0 || effect == 0 || effect == 1",
+      "line": 104,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure skill != 1 || guardian.last_permitted == 0 || effect == 0 || effect == 1 || effect == 2",
+      "line": 105,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure skill != 2 || guardian.last_permitted == 0 || effect == 0 || effect == 3",
+      "line": 106,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "ensure skill != 3 || guardian.last_permitted == 0 || effect == 0 || effect == 4",
+      "line": 107,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "always last_outcome <= 2 (guardian: Guardian)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "always last_permitted <= 1 (guardian: Guardian)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "always dispatches >= old(dispatches) (guardian: Guardian)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "dispatch",
+      "rule": "always owner == old(owner) (guardian: Guardian)",
+      "line": 36,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 6.7
+}

@@ -1,0 +1,228 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "signer_policy",
+  "network": "both",
+  "source_sha256": "ed2915742feb100e2d303b81caad8166354f0904c00d1b847dae58a300f2cc00",
+  "elf_sha256": "cc989052f44605e569331c39f7e824ca706ba96a44826e5acc838aba7d495580",
+  "elf_bytes": 2328,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "56b8c0e5f39e950447c13d8be92d30c2397777c7042e54f423ed99f17c4b19b3",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 104,
+    "queries": 1369
+  },
+  "rules": [
+    {
+      "instruction": "open_unsigned",
+      "rule": "ensure seat.kind == 0",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_unsigned",
+      "rule": "ensure seat.messages_signed == 0",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_unsigned",
+      "rule": "always kind <= 2 (seat: Seat)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_unsigned",
+      "rule": "always constructed_explicitly <= 1 (seat: Seat)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_unsigned",
+      "rule": "always kind < 2 || constructed_explicitly == 1 (seat: Seat)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_unsigned",
+      "rule": "always kind != 0 || messages_signed == 0 (seat: Seat)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_remote",
+      "rule": "ensure seat.kind == 1",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_remote",
+      "rule": "always kind <= 2 (seat: Seat)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_remote",
+      "rule": "always constructed_explicitly <= 1 (seat: Seat)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_remote",
+      "rule": "always kind < 2 || constructed_explicitly == 1 (seat: Seat)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_remote",
+      "rule": "always kind != 0 || messages_signed == 0 (seat: Seat)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_local",
+      "rule": "ensure seat.kind == 2",
+      "line": 54,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_local",
+      "rule": "ensure seat.constructed_explicitly == 1",
+      "line": 55,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_local",
+      "rule": "always kind <= 2 (seat: Seat)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_local",
+      "rule": "always constructed_explicitly <= 1 (seat: Seat)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_local",
+      "rule": "always kind < 2 || constructed_explicitly == 1 (seat: Seat)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_local",
+      "rule": "always kind != 0 || messages_signed == 0 (seat: Seat)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_message",
+      "rule": "ensure seat.messages_signed == old(seat.messages_signed) + 1",
+      "line": 64,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_message",
+      "rule": "ensure seat.kind == 1 || seat.kind == 2",
+      "line": 65,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_message",
+      "rule": "always kind <= 2 (seat: Seat)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_message",
+      "rule": "always constructed_explicitly <= 1 (seat: Seat)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_message",
+      "rule": "always kind < 2 || constructed_explicitly == 1 (seat: Seat)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_message",
+      "rule": "always kind != 0 || messages_signed == 0 (seat: Seat)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_message",
+      "rule": "always owner == old(owner) (seat: Seat)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "ensure seat.kind != 0 || seat.txs_signed == old(seat.txs_signed)",
+      "line": 76,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "ensure seat.kind != 0 || seat.txs_passed_unsigned == old(seat.txs_passed_unsigned) + 1",
+      "line": 77,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "ensure seat.kind == 0 || seat.txs_signed == old(seat.txs_signed) + 1",
+      "line": 80,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "ensure seat.kind == 0 || seat.txs_passed_unsigned == old(seat.txs_passed_unsigned)",
+      "line": 81,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "always kind <= 2 (seat: Seat)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "always constructed_explicitly <= 1 (seat: Seat)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "always kind < 2 || constructed_explicitly == 1 (seat: Seat)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "always kind != 0 || messages_signed == 0 (seat: Seat)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "sign_transaction",
+      "rule": "always owner == old(owner) (seat: Seat)",
+      "line": 33,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 5.4
+}
