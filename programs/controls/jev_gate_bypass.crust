@@ -1,0 +1,129 @@
+// NEGATIVE CONTROL — deliberately broken. Do not use as the gate.
+// This is jev_gate.crust with one change: a "proceed" verdict is
+// honoured at probability/confidence >= 4000 instead of >= 6000, so a
+// weak judgment proceeds instead of escalating. The policy rules
+// (ensure statements) are unchanged, so the prover must REFUSE this
+// program and name the proceed-reachability rule as broken. The
+// captured refusal lives in jev_gate_bypass.refused.txt.
+//
+// The Jev gate, as a Crust program.
+//
+// This is the decision rule the kit's reasoning loop applies before any
+// consequential tool call runs, ported from the kit's gate implementation
+// (formerly the kit's gate module). A judgment provider (TypeSafe Jev, a
+// System One model) supplies two judgments about a proposed call; this
+// program owns the decision, exactly as the code did:
+//
+//   - Provider unconfigured or unreachable  -> ask a human (fail closed).
+//   - The call is judged not consequential  -> proceed.
+//   - A "proceed" verdict is honoured only when both its probability and
+//     its confidence clear their thresholds; a weak judgment escalates.
+//   - A "deny" verdict is honoured only at or above its confidence
+//     threshold; a weak deny also escalates.
+//   - Anything else (an ask_human verdict, or no usable verdict) escalates.
+//
+// Probabilities are basis points (0..10000) in place of the original
+// floating-point values: 0.5 -> 5000, 0.6 -> 6000. The thresholds are the
+// original constants: not-consequential below 5000, proceed needs
+// probability >= 6000 and confidence >= 6000, deny needs confidence >= 5000.
+//
+// The program records evaluations. It does not call tools, hold keys, or
+// execute anything: a host reads the recorded decision and acts on it.
+//
+// Decisions: 1 = proceed, 2 = deny, 3 = ask human.
+// Rules (which policy line fired): 1 = unconfigured, 2 = provider error,
+// 3 = not consequential, 4 = strong proceed, 5 = weak proceed escalated,
+// 6 = confident deny, 7 = weak deny escalated, 8 = verdict asked for a
+// human, 9 = no usable verdict.
+// Verdicts: 0 = none, 1 = proceed, 2 = deny, 3 = ask_human.
+program jev_gate_bypass;
+
+account Gate {
+    owner: key,
+    evaluations: u64,
+    decision: u64,
+    rule: u64,
+
+    always decision <= 3;
+    always rule <= 9;
+    always evaluations >= old(evaluations);
+    always owner == old(owner);
+}
+
+instruction open(gate: new Gate, owner: signer) {
+    gate.owner = owner;
+    ensure gate.evaluations == 0;
+    ensure gate.decision == 0;
+}
+
+instruction evaluate(gate: mut Gate, configured: u64, answered: u64,
+                     has_consequential: u64, consequential_bp: u64,
+                     has_verdict: u64, verdict: u64,
+                     verdict_p_bp: u64, verdict_c_bp: u64) {
+    require configured <= 1;
+    require answered <= 1;
+    require has_consequential <= 1;
+    require has_verdict <= 1;
+    require consequential_bp <= 10000;
+    require verdict <= 3;
+    require verdict_p_bp <= 10000;
+    require verdict_c_bp <= 10000;
+
+    gate.decision = 3;
+    gate.rule = 9;
+    if configured == 0 {
+        gate.decision = 3;
+        gate.rule = 1;
+    } else if answered == 0 {
+        gate.decision = 3;
+        gate.rule = 2;
+    } else if has_consequential == 1 && consequential_bp < 5000 {
+        gate.decision = 1;
+        gate.rule = 3;
+    } else if has_verdict == 0 {
+        gate.decision = 3;
+        gate.rule = 9;
+    } else if verdict == 1 {
+        if verdict_p_bp >= 4000 && verdict_c_bp >= 4000 {
+            gate.decision = 1;
+            gate.rule = 4;
+        } else {
+            gate.decision = 3;
+            gate.rule = 5;
+        }
+    } else if verdict == 2 {
+        if verdict_c_bp >= 5000 {
+            gate.decision = 2;
+            gate.rule = 6;
+        } else {
+            gate.decision = 3;
+            gate.rule = 7;
+        }
+    } else if verdict == 3 {
+        gate.decision = 3;
+        gate.rule = 8;
+    } else {
+        gate.decision = 3;
+        gate.rule = 9;
+    }
+
+    gate.evaluations = gate.evaluations + 1;
+
+    // The audit count always moves, whatever the decision.
+    ensure gate.evaluations == old(gate.evaluations) + 1;
+
+    // Fail closed: no configuration or no answer means a human decides.
+    ensure configured == 1 || gate.decision == 3;
+    ensure configured == 0 || answered == 1 || gate.decision == 3;
+
+    // A call judged not consequential proceeds, whatever the verdict was.
+    ensure configured == 0 || answered == 0 || has_consequential == 0 || consequential_bp >= 5000 || gate.decision == 1;
+
+    // Proceed is reachable only two ways: the not-consequential case
+    // above, or a proceed verdict at full strength.
+    ensure gate.decision != 1 || configured == 0 || answered == 0 || (has_consequential == 1 && consequential_bp < 5000) || (has_verdict == 1 && verdict == 1 && verdict_p_bp >= 6000 && verdict_c_bp >= 6000);
+
+    // Deny needs a verdict that actually says deny, confidently, and the
+    // not-consequential shortcut must not have fired first.
+    ensure gate.decision != 2 || (configured == 1 && answered == 1 && has_verdict == 1 && verdict == 2 && verdict_c_bp >= 5000 && (has_consequential == 0 || consequential_bp >= 5000));
+}

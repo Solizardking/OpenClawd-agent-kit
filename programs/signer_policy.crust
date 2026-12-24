@@ -1,0 +1,83 @@
+// The signer policy, as a Crust program.
+//
+// Ported from the kit's Solana signer contexts (formerly
+// the kit's signer module). The custody rules:
+//
+//   - The default seat is unsigned: it holds only a public key, builds
+//     and passes transactions through untouched, and can never sign
+//     anything. A transaction it passes will fail signature
+//     verification at the cluster: fail-closed.
+//   - A remote seat delegates signing to an operator-run endpoint.
+//   - A local-keypair seat exists only for parity with the original
+//     kit, and only when a host constructs it explicitly. Nothing in
+//     the kit ever constructs one implicitly; that is the rule
+//     `always kind < 2 || constructed_explicitly == 1` below.
+//
+// Kinds: 0 = unsigned, 1 = remote, 2 = local keypair.
+program signer_policy;
+
+account Seat {
+    owner: key,
+    kind: u64,
+    constructed_explicitly: u64,
+    messages_signed: u64,
+    txs_signed: u64,
+    txs_passed_unsigned: u64,
+
+    always kind <= 2;
+    always constructed_explicitly <= 1;
+    // A local seat can only ever exist if it was explicitly constructed.
+    always kind < 2 || constructed_explicitly == 1;
+    // An unsigned seat never signs a message.
+    always kind != 0 || messages_signed == 0;
+    always owner == old(owner);
+}
+
+instruction open_unsigned(seat: new Seat, owner: signer) {
+    seat.owner = owner;
+    ensure seat.kind == 0;
+    ensure seat.messages_signed == 0;
+}
+
+instruction open_remote(seat: new Seat, owner: signer) {
+    seat.owner = owner;
+    seat.kind = 1;
+    ensure seat.kind == 1;
+}
+
+// The one way a local seat comes into being: a host says so, out loud.
+instruction open_local(seat: new Seat, owner: signer, explicit: u64) {
+    require explicit == 1;
+    seat.owner = owner;
+    seat.kind = 2;
+    seat.constructed_explicitly = 1;
+    ensure seat.kind == 2;
+    ensure seat.constructed_explicitly == 1;
+}
+
+// The unsigned seat fails here: this instruction cannot succeed for it,
+// so a message signature from an unsigned seat is impossible, not just
+// discouraged.
+instruction sign_message(seat: mut Seat) {
+    require seat.kind != 0;
+    seat.messages_signed = seat.messages_signed + 1;
+    ensure seat.messages_signed == old(seat.messages_signed) + 1;
+    ensure seat.kind == 1 || seat.kind == 2;
+}
+
+instruction sign_transaction(seat: mut Seat) {
+    if seat.kind == 0 {
+        seat.txs_passed_unsigned = seat.txs_passed_unsigned + 1;
+    } else {
+        seat.txs_signed = seat.txs_signed + 1;
+    }
+
+    // An unsigned seat adds no signature, ever.
+    ensure seat.kind != 0 || seat.txs_signed == old(seat.txs_signed);
+    ensure seat.kind != 0
+        || seat.txs_passed_unsigned == old(seat.txs_passed_unsigned) + 1;
+    // A signing seat signs; it does not pass things through unsigned.
+    ensure seat.kind == 0 || seat.txs_signed == old(seat.txs_signed) + 1;
+    ensure seat.kind == 0
+        || seat.txs_passed_unsigned == old(seat.txs_passed_unsigned);
+}

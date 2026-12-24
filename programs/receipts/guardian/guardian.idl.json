@@ -1,0 +1,135 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "guardian",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "open",
+      "discriminator": [
+        228,
+        220,
+        155,
+        71,
+        199,
+        189,
+        60,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "guardian",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "dispatch",
+      "discriminator": [
+        8,
+        67,
+        96,
+        172,
+        17,
+        124,
+        160,
+        63
+      ],
+      "accounts": [
+        {
+          "name": "guardian",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "skill_known",
+          "type": "u64"
+        },
+        {
+          "name": "skill",
+          "type": "u64"
+        },
+        {
+          "name": "effect_known",
+          "type": "u64"
+        },
+        {
+          "name": "effect",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Guardian",
+      "discriminator": [
+        57,
+        234,
+        122,
+        214,
+        12,
+        246,
+        9,
+        45
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Guardian",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "dispatches",
+            "type": "u64"
+          },
+          {
+            "name": "last_outcome",
+            "type": "u64"
+          },
+          {
+            "name": "last_permitted",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: skill_known <= 1"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: effect_known <= 1"
+    },
+    {
+      "code": 6002,
+      "name": "Require6002",
+      "msg": "required: skill <= 3"
+    },
+    {
+      "code": 6003,
+      "name": "Require6003",
+      "msg": "required: effect <= 9"
+    }
+  ]
+}

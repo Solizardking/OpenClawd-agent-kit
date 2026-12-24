@@ -1,0 +1,44 @@
+proved      the compiled bytes do what the source says
+proved      open: ensure pol.allow_state_changing == 0
+proved      open: ensure pol.handler_installed == 0
+proved      open: ensure pol.paid_total == 0
+proved      open: always allow_state_changing <= 1 (pol: Policy)
+proved      open: always handler_installed <= 1 (pol: Policy)
+proved      open: always last_outcome <= 3 (pol: Policy)
+proved      open: always last_charged <= per_call_cap (pol: Policy)
+proved      set_opt_in: ensure pol.allow_state_changing == allow
+proved      set_opt_in: always allow_state_changing <= 1 (pol: Policy)
+proved      set_opt_in: always handler_installed <= 1 (pol: Policy)
+proved      set_opt_in: always last_outcome <= 3 (pol: Policy)
+proved      set_opt_in: always last_charged <= per_call_cap (pol: Policy)
+proved      set_opt_in: always paid_total >= old(paid_total) (pol: Policy)
+proved      set_opt_in: always owner == old(owner) (pol: Policy)
+proved      install_handler: ensure pol.handler_installed == 1
+proved      install_handler: always allow_state_changing <= 1 (pol: Policy)
+proved      install_handler: always handler_installed <= 1 (pol: Policy)
+proved      install_handler: always last_outcome <= 3 (pol: Policy)
+proved      install_handler: always last_charged <= per_call_cap (pol: Policy)
+proved      install_handler: always paid_total >= old(paid_total) (pol: Policy)
+proved      install_handler: always owner == old(owner) (pol: Policy)
+proved      call_tool: ensure pol.calls == old(pol.calls) + 1
+proved      call_tool: ensure pol.paid_total == old(pol.paid_total) + pol.last_charged
+proved      call_tool: ensure (read_only == 1 || pol.allow_state_changing == 1) || pol.last_outcome == 0
+proved      call_tool: ensure pol.handler_installed == 1 || pol.last_charged == 0
+BROKEN      call_tool: ensure pol.last_outcome != 2 || (pol.handler_installed == 1 && price > 0 && price <= pol.per_call_cap && (read_only == 1 || pol.allow_state_changing == 1))
+            /home/hatch/workspace/agent-kit-crust/programs/controls/spend_cap_overflow.crust:108: there is an input that breaks it
+            values: read_only = 1, price = 1
+            before: pol.owner = 0x00000000…, pol.allow_state_changing = 0, pol.handler_installed = 1, pol.per_call_cap = 0, pol.paid_total = 0, pol.calls = 0, pol.last_outcome = 0, pol.last_charged = 0
+            after: pol.owner = 0x00000000…, pol.allow_state_changing = 0, pol.handler_installed = 1, pol.per_call_cap = 0, pol.paid_total = 1, pol.calls = 1, pol.last_outcome = 2, pol.last_charged = 1
+proved      call_tool: ensure pol.last_charged != 0 || pol.last_outcome != 2
+proved      call_tool: always allow_state_changing <= 1 (pol: Policy)
+proved      call_tool: always handler_installed <= 1 (pol: Policy)
+proved      call_tool: always last_outcome <= 3 (pol: Policy)
+BROKEN      call_tool: always last_charged <= per_call_cap (pol: Policy)
+            /home/hatch/workspace/agent-kit-crust/programs/controls/spend_cap_overflow.crust:48: there is an input that breaks it
+            values: read_only = 1, price = 1
+            before: pol.owner = 0x00000000…, pol.allow_state_changing = 0, pol.handler_installed = 1, pol.per_call_cap = 0, pol.paid_total = 0, pol.calls = 0, pol.last_outcome = 0, pol.last_charged = 0
+            after: pol.owner = 0x00000000…, pol.allow_state_changing = 0, pol.handler_installed = 1, pol.per_call_cap = 0, pol.paid_total = 1, pol.calls = 1, pol.last_outcome = 2, pol.last_charged = 1
+proved      call_tool: always paid_total >= old(paid_total) (pol: Policy)
+proved      call_tool: always owner == old(owner) (pol: Policy)
+spend_cap_overflow: NOT PROVED. 31 of 33 rules, 2136 bytes, 5.0 s
+Wrote spend_cap_overflow.proof.json to /home/hatch/workspace/agent-kit-crust/programs/controls/.out-spend_cap_overflow

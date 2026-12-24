@@ -23,10 +23,10 @@ server for Solana documentation: `list_sections` and
 `Solana_Documentation_Search` (semantic RAG search),
 `Solana_Expert__Ask_For_Help` (how-to/debugging Q&A), and
 `program_autofixer` (a static security linter for Anchor and
-Pinocchio program Rust). Free, no API key; server identity
+Pinocchio programs). Free, no API key; server identity
 `solana-mcp` v2.0.0.
 
-**In this kit:** a built-in `kit-mcp` server (namespace `solana`),
+**In this kit:** a wired-in fleet server (namespace `solana`),
 live-verified at 5 tools. See [MCP](./mcp.md) — including why the two
 unannotated Q&A tools are classified consequential under the kit's
 fail-closed policy despite the server being docs-only by purpose.
@@ -37,9 +37,10 @@ The homepage's "agent kit" card is SendAI's
 [solana-agent-kit](https://github.com/sendaifun/solana-agent-kit)
 (Apache-2.0, TypeScript, 60+ onchain actions, LangChain / Vercel AI
 SDK adapters; docs at [docs.sendai.fun](https://docs.sendai.fun)).
-It is **not** this repo. The OpenClawd agent kit is the Rust-native
-counterpart — constitution-gated, Jev-judged, Lean-scaffolded. Both
-exist; don't confuse them in dependency choices.
+It is **not** this repo. The OpenClawd agent kit is the Crust-native
+counterpart — constitution-gated, Jev-judged, its safety core proved
+as Crust programs. Both exist; don't confuse them in dependency
+choices.
 
 ### 3. Agent Registry — get found
 

@@ -1,37 +1,41 @@
-# OpenClawd Agent Kit — iteration shortcuts
+# OpenClawd Agent Kit — Crust safety core shortcuts
 #
-#   make check     # cargo check, default members
-#   make test      # cargo test, default members
-#   make all       # check the opt-in members too (kit-evm, kit-http)
-#   make demo      # scripted reasoning-loop demo (dry-run, no keys needed)
-#   make mcp       # list the fleet MCP catalogs (Clawd Compute + PumpAI)
-#   make clippy    # clippy over default members
-#   make fmt       # rustfmt the workspace
+#   make prove     # prove the four safety programs, refresh receipts
+#   make controls  # run both negative controls (both must be REFUSED)
+#   make check     # prove + controls
+#
+# The prover is the Crust toolchain from a Crust checkout
+# (https://github.com/Solizardking/Crust). Point CRUST_DIR at it;
+# Z3 must be importable by $(PYTHON) (the Crust guide covers setup).
 
-SHELL := /bin/bash
-CARGO ?= cargo
+CRUST_DIR ?= $(HOME)/.openclawd/crust
+PYTHON    ?= python3
 
-.PHONY: help check test all demo mcp clippy fmt
-help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+PROGRAMS  := jev_gate spend_policy signer_policy guardian
+CONTROLS  := jev_gate_bypass spend_cap_overflow
 
-check: ## cargo check, default members
-	$(CARGO) check
+.PHONY: prove controls check
+prove:
+	@for p in $(PROGRAMS); do \
+		echo "== $$p"; \
+		(cd $(CRUST_DIR) && $(PYTHON) -m crustcli program \
+			$(CURDIR)/programs/$$p.crust \
+			--out-dir $(CURDIR)/programs/receipts/$$p) || exit 1; \
+	done
 
-test: ## cargo test, default members
-	$(CARGO) test
+controls:
+	@for c in $(CONTROLS); do \
+		echo "== $$c (must be refused)"; \
+		if (cd $(CRUST_DIR) && $(PYTHON) -m crustcli program \
+			$(CURDIR)/programs/controls/$$c.crust \
+			--out-dir $(CURDIR)/programs/controls/.out-$$c) \
+			> $(CURDIR)/programs/controls/$$c.refused.txt 2>&1; then \
+			echo "CONTROL FAILED: $$c was PROVED — it must be refused"; \
+			rm -rf $(CURDIR)/programs/controls/.out-$$c; exit 1; \
+		fi; \
+		rm -rf $(CURDIR)/programs/controls/.out-$$c; \
+		grep -m1 "NOT PROVED" $(CURDIR)/programs/controls/$$c.refused.txt; \
+	done
+	@echo "Both controls refused, as required."
 
-all: ## check opt-in members too
-	$(CARGO) check -p kit-evm -p kit-http
-
-demo: ## scripted reasoning-loop demo (dry-run)
-	$(CARGO) run -p kit-cli -- demo
-
-mcp: ## list MCP tools on the fleet servers
-	$(CARGO) run -p kit-cli -- mcp list
-
-clippy: ## clippy over default members
-	$(CARGO) clippy -- -D warnings
-
-fmt: ## format the workspace
-	$(CARGO) fmt --all
+check: prove controls

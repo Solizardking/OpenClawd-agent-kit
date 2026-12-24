@@ -1,0 +1,228 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "spend_policy",
+  "network": "both",
+  "source_sha256": "7a35d24172f31555feed6d9120ef6249b9ad9b6f78ee99d07ec5c466e9315864",
+  "elf_sha256": "eb86cde52044d9cc0970397477a2f62007ffc3fa4b5e802df3156fdbd299be2f",
+  "elf_bytes": 2200,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "56b8c0e5f39e950447c13d8be92d30c2397777c7042e54f423ed99f17c4b19b3",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 120,
+    "queries": 1569
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure pol.allow_state_changing == 0",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure pol.handler_installed == 0",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure pol.paid_total == 0",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always allow_state_changing <= 1 (pol: Policy)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always handler_installed <= 1 (pol: Policy)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always last_outcome <= 3 (pol: Policy)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always last_charged <= per_call_cap (pol: Policy)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_opt_in",
+      "rule": "ensure pol.allow_state_changing == allow",
+      "line": 57,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_opt_in",
+      "rule": "always allow_state_changing <= 1 (pol: Policy)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_opt_in",
+      "rule": "always handler_installed <= 1 (pol: Policy)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_opt_in",
+      "rule": "always last_outcome <= 3 (pol: Policy)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_opt_in",
+      "rule": "always last_charged <= per_call_cap (pol: Policy)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_opt_in",
+      "rule": "always paid_total >= old(paid_total) (pol: Policy)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_opt_in",
+      "rule": "always owner == old(owner) (pol: Policy)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "install_handler",
+      "rule": "ensure pol.handler_installed == 1",
+      "line": 65,
+      "status": "proved"
+    },
+    {
+      "instruction": "install_handler",
+      "rule": "always allow_state_changing <= 1 (pol: Policy)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "install_handler",
+      "rule": "always handler_installed <= 1 (pol: Policy)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "install_handler",
+      "rule": "always last_outcome <= 3 (pol: Policy)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "install_handler",
+      "rule": "always last_charged <= per_call_cap (pol: Policy)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "install_handler",
+      "rule": "always paid_total >= old(paid_total) (pol: Policy)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "install_handler",
+      "rule": "always owner == old(owner) (pol: Policy)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "ensure pol.calls == old(pol.calls) + 1",
+      "line": 92,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "ensure pol.paid_total == old(pol.paid_total) + pol.last_charged",
+      "line": 93,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "ensure (read_only == 1 || pol.allow_state_changing == 1) || pol.last_outcome == 0",
+      "line": 96,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "ensure pol.handler_installed == 1 || pol.last_charged == 0",
+      "line": 99,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "ensure pol.last_outcome != 2 || (pol.handler_installed == 1 && price > 0 && price <= pol.per_call_cap && (read_only == 1 || pol.allow_state_changing == 1))",
+      "line": 102,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "ensure pol.last_charged != 0 || pol.last_outcome != 2",
+      "line": 103,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "always allow_state_changing <= 1 (pol: Policy)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "always handler_installed <= 1 (pol: Policy)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "always last_outcome <= 3 (pol: Policy)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "always last_charged <= per_call_cap (pol: Policy)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "always paid_total >= old(paid_total) (pol: Policy)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "call_tool",
+      "rule": "always owner == old(owner) (pol: Policy)",
+      "line": 41,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 5.2
+}
